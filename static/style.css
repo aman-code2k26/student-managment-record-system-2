@@ -1,0 +1,523 @@
+/*
+ * Student Management System — modern, responsive styling.
+ *
+ * Layout: a dark sidebar on the left, light pages on the right,
+ * dashboard cards and a striped student table.
+ */
+
+:root {
+  --sidebar-bg: #1e293b;
+  --sidebar-hover: #334155;
+  --sidebar-active: #0e7490;
+  --sidebar-text: #e2e8f0;
+  --sidebar-muted: #94a3b8;
+  --bg: #f1f5f9;
+  --card-bg: #ffffff;
+  --card-shadow: 0 1px 3px rgba(15, 23, 42, 0.06),
+                 0 1px 2px rgba(15, 23, 42, 0.04);
+  --border: #e2e8f0;
+  --text: #1e293b;
+  --muted: #64748b;
+  --accent: #0e7490;
+  --accent-hover: #0d6185;
+  --green: #16a34a;
+  --red: #b91c1c;
+  --input-focus: rgba(14, 116, 144, 0.15);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue",
+               Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---- shell: fixed sidebar + main area ------------------------------- */
+
+.shell {
+  display: flex;
+  min-height: 100vh;
+}
+
+.sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 250px;
+  height: 100vh;
+  padding: 22px 18px;
+  background: var(--sidebar-bg);
+  color: var(--sidebar-text);
+  display: flex;
+  flex-direction: column;
+  z-index: 50;
+}
+
+.brand-icon {
+  font-size: 1.4rem;
+}
+
+.brand-text {
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 30px;
+  flex: 1;
+}
+
+.nav-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 14px;
+  border-radius: 9px;
+  color: var(--sidebar-text);
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.nav-link:hover {
+  background: var(--sidebar-hover);
+  color: #ffffff;
+}
+
+.nav-link--active {
+  background: var(--sidebar-active);
+  color: #ffffff;
+}
+
+.sidebar-footer {
+  margin-top: auto;
+  padding-top: 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.sidebar-note {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--sidebar-muted);
+}
+
+.sidebar-note strong {
+  color: #ffffff;
+}
+
+.main {
+  flex: 1;
+  min-width: 0;
+  margin-left: 250px;
+  padding: 28px 32px 60px;
+}
+
+/* ---- flash messages -------------------------------------------------- */
+
+.flash-stack {
+  position: fixed;
+  top: 18px;
+  right: 18px;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: 380px;
+}
+
+.flash {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-left: 5px solid var(--border);
+  border-radius: 10px;
+  padding: 12px 16px;
+  box-shadow: var(--card-shadow);
+  font-weight: 600;
+}
+
+.flash--success {
+  border-left-color: var(--green);
+  background: #f0fdf4;
+  color: #14532d;
+}
+
+.flash--error {
+  border-left-color: var(--red);
+  background: #fef2f2;
+  color: #7f1d1d;
+}
+
+/* ---- page header ----------------------------------------------------- */
+
+.page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 26px;
+  flex-wrap: wrap;
+}
+
+.page-header h1 {
+  font-size: 1.7rem;
+  margin: 0;
+}
+
+/* ---- buttons --------------------------------------------------------- */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 9px 16px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: none;
+  font-size: 0.92rem;
+  font-weight: 650;
+  color: var(--text);
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.btn--primary {
+  background: var(--accent);
+  color: #fff;
+}
+
+.btn--primary:hover {
+  background: var(--accent-hover);
+}
+
+.btn--outline {
+  border-color: var(--accent);
+  background: #f8fdff;
+  color: var(--accent);
+}
+
+.btn--outline:hover {
+  background: #e0f4fa;
+}
+
+.btn--secondary {
+  border-color: var(--border);
+  background: #f8fafc;
+  color: var(--text);
+}
+
+.btn--secondary:hover {
+  border-color: var(--muted);
+  background: #f1f5f9;
+}
+
+.btn--danger {
+  background: var(--red);
+  color: #fff;
+}
+
+.btn--danger:hover {
+  background: #9f1818;
+}
+
+.btn--sm {
+  padding: 6px 12px;
+  font-size: 0.8rem;
+}
+
+.btn--lg {
+  padding: 11px 20px;
+  font-size: 1rem;
+}
+
+.btn:focus-visible,
+.form-control:focus-visible,
+.search-input:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.link-btn {
+  color: var(--accent);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.link-btn:hover {
+  text-decoration: underline;
+}
+
+/* ---- search box ------------------------------------------------------ */
+
+.search-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px 20px;
+  box-shadow: var(--card-shadow);
+  margin-bottom: 26px;
+}
+
+.search-form {
+  display: flex;
+  gap: 8px;
+}
+
+.search-input {
+  flex: 1;
+  min-width: 0;
+  padding: 10px 14px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 0.95rem;
+  color: var(--text);
+  background: #fff;
+}
+
+.search-hint {
+  margin: 10px 0 0;
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+.search-hint strong {
+  color: var(--text);
+}
+
+/* ---- dashboard cards ------------------------------------------------- */
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 16px;
+  margin-bottom: 30px;
+}
+
+.stat-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 18px 20px;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: var(--card-shadow);
+}
+
+.stat-icon {
+  width: 40px;
+  height: 40px;
+  flex: 0 0 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  border-radius: 10px;
+}
+
+.stat-card:nth-child(1) .stat-icon { background: #e0f2fe; color: #0369a1; }
+.stat-card:nth-child(2) .stat-icon { background: #fff7ed; color: #c2410b; }
+.stat-card:nth-child(3) .stat-icon { background: #f0fdf4; color: #15803d; }
+.stat-card:nth-child(4) .stat-icon { background: #fff1f2; color: #be123c; }
+
+.stat-value {
+  margin: 0;
+  font-size: 1.45rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.stat-label {
+  margin: 3px 0 0;
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+}
+
+/* ---- student table --------------------------------------------------- */
+
+.table-section {
+  margin-top: 6px;
+}
+
+.table-wrapper {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: var(--card-shadow);
+  overflow-x: auto;
+}
+
+.table {
+  width: 100%;
+  min-width: 760px;
+  border-collapse: collapse;
+  font-size: 0.93rem;
+}
+
+.table th {
+  padding: 13px 14px;
+  border-bottom: 1px solid var(--border);
+  background: #f8fafc;
+  font-size: 0.77rem;
+  text-align: left;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.table td {
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+}
+
+.table tbody tr:hover {
+  background: #f8fafc;
+}
+
+.table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.name-cell {
+  font-weight: 650;
+}
+
+.roll-cell {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-weight: 650;
+}
+
+.numeric {
+  text-align: right;
+}
+
+.pct {
+  font-variant-numeric: tabular-nums;
+}
+
+.actions {
+  white-space: nowrap;
+}
+
+.actions form {
+  display: inline-block;
+  vertical-align: middle;
+}
+
+.empty-state {
+  text-align: center;
+  color: var(--muted);
+  font-style: italic;
+}
+
+/* ---- add / edit form -------------------------------------------------- */
+
+.form-card {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 30px 34px;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: var(--card-shadow);
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 16px;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-field label {
+  font-size: 0.9rem;
+  font-weight: 650;
+}
+
+.form-control {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 0.95rem;
+  color: var(--text);
+  background: #fff;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.form-control:hover {
+  border-color: #cbd5e1;
+}
+
+.form-control:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--input-focus);
+}
+
+.form-error {
+  min-height: 1.2em;
+  margin-top: 8px;
+  color: var(--red);
+  font-size: 0.85rem;
+}
+
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+/* ---- responsive ------------------------------------------------------- */
+
+@media (max-width: 880px) {
+  .shell {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    position: static;
+    width: 100%;
+    height: auto;
+    padding: 14px 16px;
+  }
+
+  .main {
+    margin-left: 0;
+    padding: 18px 16px 50px;
+  }
+
+  .form-card {
+    padding: 22px 18px;
+  }
+
+  .flash-stack {
+    right: 10px;
+    left: 10px;
+    max-width: none;
+  }
+}

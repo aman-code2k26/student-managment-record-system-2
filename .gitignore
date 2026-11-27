@@ -1,0 +1,16 @@
+.vercel/
+.env*
+
+# Python caches
+__pycache__/
+*.py[cod]
+
+# Local application data (contains student/teacher personal information)
+students.json
+teachers.json
+students_temp.json
+teachers_temp.json
+
+# Local server logs
+server.out
+server.err

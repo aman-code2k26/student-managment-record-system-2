@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+
+{% block title %}Add Teacher{% endblock %}
+
+{% block content %}
+
+<header class="page-header">
+  <h1>Add Teacher</h1>
+  <a href="{{ url_for('index') }}" class="btn btn--outline">Back to Dashboard</a>
+</header>
+
+<section class="form-card">
+  <form id="add-teacher-form" method="post" action="{{ url_for('add_teacher') }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    <div class="form-grid">
+      <div class="form-field">
+        <label for="name">Teacher Name</label>
+        <input type="text" id="name" name="name" required
+               value="{{ teacher_data.get('name', '') }}" class="form-control"
+               placeholder="e.g. Mr. Smith">
+      </div>
+      <div class="form-field">
+        <label for="phone">Phone Number</label>
+        <input type="text" id="phone" name="phone" required
+               value="{{ teacher_data.get('phone', '') }}" class="form-control"
+               placeholder="e.g. 9876543210" inputmode="tel"
+               pattern="[0-9]{10}" title="Enter exactly 10 digits">
+      </div>
+      <div class="form-field">
+        <label for="email">Email Address</label>
+        <input type="email" id="email" name="email" required
+               value="{{ teacher_data.get('email', '') }}" class="form-control"
+               placeholder="name@example.com">
+      </div>
+      <div class="form-field">
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" required
+               class="form-control" placeholder="Enter a password">
+      </div>
+      <div class="form-field">
+        <label for="access_code">Registration Code</label>
+        <input type="text" id="access_code" name="access_code"
+               class="form-control" placeholder="Code from the site owner">
+      </div>
+    </div>
+    <div class="form-actions">
+      <button type="submit" class="btn btn--primary btn--lg">Register Teacher</button>
+    </div>
+  </form>
+</section>
+
+{% endblock %}

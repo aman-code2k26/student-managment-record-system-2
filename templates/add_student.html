@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+
+{% block title %}{{ title }}{% endblock %}
+
+{% block content %}
+
+{% set form_action = url_for('edit_student', roll=roll) if editing else url_for('add_student') %}
+
+<header class="page-header">
+  <h1>{{ title }}</h1>
+  <a href="{{ url_for('index') }}" class="btn btn--outline">Back to Dashboard</a>
+</header>
+
+<section class="form-card">
+  <form id="student-form" method="post" action="{{ form_action }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+
+    <div class="form-grid">
+
+      <div class="form-field">
+        <label for="name">Full Name</label>
+        <input type="text" id="name" name="name" required
+               value="{{ student['name'] }}" class="form-control"
+               placeholder="e.g. Rahul kumar" autocomplete="name">
+      </div>
+
+      <div class="form-field">
+        <label for="roll">Roll Number</label>
+        <input type="text" id="roll" name="roll" required
+               value="{{ student['roll'] }}" class="form-control"
+               placeholder="e.g. 145" inputmode="numeric">
+      </div>
+
+      <div class="form-field">
+        <label for="class">Class</label>
+        <input type="text" id="class" name="class" required
+               value="{{ student['class'] }}" class="form-control"
+               placeholder="e.g. CSE" autocomplete="off">
+      </div>
+
+      <div class="form-field">
+        <label for="phone">Phone Number</label>
+        <input type="text" id="phone" name="phone" required
+               value="{{ student['phone'] }}" class="form-control"
+               placeholder="e.g. 9876589562" inputmode="tel"
+               pattern="[0-9]{10}" title="Enter exactly 10 digits">
+      </div>
+
+      <div class="form-field">
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" required
+               value="{{ student['email'] }}" class="form-control"
+               placeholder="name@example.com" autocomplete="email">
+      </div>
+
+      <div class="form-field">
+        <label for="marks">Total Marks</label>
+        <input type="text" id="marks" name="marks" required
+               value="{{ student['marks'] }}" class="form-control"
+               placeholder="e.g. 425" inputmode="numeric"
+               pattern="[0-9]{1,6}" title="Enter numbers only">
+      </div>
+
+      <div class="form-field">
+        <label for="percentage">Percentage</label>
+        <input type="text" id="percentage" name="percentage" required
+               value="{{ student['percentage'] }}" class="form-control"
+               placeholder="0 - 100" inputmode="decimal"
+               pattern="[0-9]{1,3}(\.[0-9]{1,2})?"
+               title="Enter a number between 0 and 100">
+      </div>
+
+    </div>
+
+    <div id="form-error" class="form-error" role="alert"></div>
+
+    <div class="form-actions">
+      <a href="{{ url_for('index') }}" class="btn btn--outline">Cancel</a>
+      <button type="submit" class="btn btn--primary btn--lg">
+        {% if editing %}Save Changes{% else %}Add Student{% endif %}
+      </button>
+    </div>
+
+  </form>
+</section>
+
+{% endblock %}
